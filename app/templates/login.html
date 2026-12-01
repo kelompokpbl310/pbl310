@@ -19,7 +19,7 @@ catering aqiqah dengan lebih cepat.{% endblock %} {% block content %}
             Masukkan username dan password anda untuk login
           </p>
           <form method="POST" class="space-y-4">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            {{ form.hidden_tag() }}
             <div class="text-left">
               <label for="login-username" class="sr-only">Username</label
               ><input
@@ -31,6 +31,9 @@ catering aqiqah dengan lebih cepat.{% endblock %} {% block content %}
                 required
                 class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm text-stone-800 placeholder:text-stone-400 focus:border-maroon focus:outline-none focus:ring-2 focus:ring-maroon/30"
               />
+              {% for error in form.username.errors %}
+              <p class="text-sm text-red-600">{{ error }}</p>
+              {% endfor %}
             </div>
             <div class="text-left">
               <label for="login-password" class="sr-only">Password</label
@@ -48,6 +51,9 @@ catering aqiqah dengan lebih cepat.{% endblock %} {% block content %}
                   <i class="fa-solid fa-eye" aria-hidden="true"></i>
                 </button>
               </div>
+              {% for error in form.password.errors %}
+              <p class="text-sm text-red-600">{{ error }}</p>
+              {% endfor %}
             </div>
             <button
               type="submit"

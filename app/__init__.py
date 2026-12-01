@@ -168,7 +168,9 @@ def create_app():
                 return f'{d.day} {ID_MONTHS[d.month - 1]} {d.year}'
             return str(d)
 
-        return dict(rp=rp, format_id_date=format_id_date, pending_count=pending_count)
+        from app.auth.forms import LogoutForm
+        logout_form = LogoutForm()
+        return dict(rp=rp, format_id_date=format_id_date, pending_count=pending_count, logout_form=logout_form)
 
     # CLI command: flask midtrans-sync
     @app.cli.command('midtrans-sync')

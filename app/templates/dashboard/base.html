@@ -104,7 +104,7 @@
             <div class="text-xs">
               <p class="font-bold text-white">Admin Dapur</p>
                 <form method="POST" action="{{ url_for('auth.logout') }}" class="mt-1">
-  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {{ logout_form.hidden_tag() }}
 
   <button
     type="submit"
