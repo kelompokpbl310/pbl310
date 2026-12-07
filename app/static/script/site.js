@@ -2,6 +2,72 @@ document.addEventListener("DOMContentLoaded", () => {
   const $ = (s, r = document) => r.querySelector(s),
     $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+  // OTP digit boxes (6-digit verification)
+  const otpBoxes = document.querySelectorAll('.otp-digit');
+  const otpHidden = document.getElementById('verify-code');
+  const otpForm = document.getElementById('otp-form');
+  if (otpBoxes.length === 6 && otpHidden && otpForm) {
+    const syncHidden = () => {
+      let val = '';
+      otpBoxes.forEach(b => { val += (b.value || ''); });
+      otpHidden.value = val;
+    };
+
+    otpBoxes.forEach((box, idx) => {
+      box.addEventListener('input', () => {
+        let v = box.value.replace(/[^0-9]/g, '');
+        if (v.length > 1) v = v.charAt(0);
+        box.value = v;
+        syncHidden();
+        if (v && idx < otpBoxes.length - 1) {
+          otpBoxes[idx + 1].focus();
+        }
+      });
+
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace') {
+          if (box.value === '' && idx > 0) {
+            otpBoxes[idx - 1].value = '';
+            otpBoxes[idx - 1].focus();
+            syncHidden();
+            e.preventDefault();
+          }
+        } else if (e.key === 'ArrowLeft' && idx > 0) {
+          otpBoxes[idx - 1].focus();
+          e.preventDefault();
+        } else if (e.key === 'ArrowRight' && idx < otpBoxes.length - 1) {
+          otpBoxes[idx + 1].focus();
+          e.preventDefault();
+        }
+      });
+
+      box.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const text = (e.clipboardData || window.clipboardData).getData('text');
+        const digits = text.replace(/[^0-9]/g, '').slice(0, 6);
+        digits.split('').forEach((d, i) => {
+          if (otpBoxes[i]) otpBoxes[i].value = d;
+        });
+        syncHidden();
+        const lastIdx = Math.min(digits.length, 6) - 1;
+        if (lastIdx >= 0) otpBoxes[lastIdx].focus();
+      });
+    });
+
+    otpForm.addEventListener('submit', (e) => {
+      syncHidden();
+      if (otpHidden.value.length < 6) {
+        e.preventDefault();
+        for (let i = 0; i < otpBoxes.length; i++) {
+          if (!otpBoxes[i].value) {
+            otpBoxes[i].focus();
+            break;
+          }
+        }
+      }
+    });
+  }
+
   // Show/hide password toggle
   $$('.password-toggle').forEach(btn => {
     btn.addEventListener('click', () => {

@@ -574,8 +574,7 @@ def produk():
 @admin_required
 def kategori():
     categories = Category.query.order_by(Category.name).all()
-    menu_types = MenuType.query.order_by(MenuType.display_order, MenuType.name).all()
-    return render_template('dashboard/kategori.html', categories=categories, menu_types=menu_types)
+    return render_template('dashboard/kategori.html', categories=categories)
 
 
 @bp.route('/kategori/create', methods=['GET', 'POST'])
