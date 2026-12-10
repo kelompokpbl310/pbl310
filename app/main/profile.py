@@ -101,8 +101,10 @@ def profil_photo():
         img = img.crop((left, top, left + size, top + size))
         img = img.resize((256, 256), Image.Resampling.LANCZOS)
 
-        # Build folder from current_app.root_path (same as payment proofs)
-        upload_folder = os.path.join(current_app.root_path, '..', 'static', 'uploads', 'avatars')
+        # Save inside app/static so Flask serves it through /static
+        # (payment proofs live in project-root /uploads and use a dedicated route;
+        # avatars are referenced with url_for('static'), so they must be here)
+        upload_folder = os.path.join(current_app.root_path, 'static', 'uploads', 'avatars')
         upload_folder = os.path.abspath(upload_folder)
         os.makedirs(upload_folder, exist_ok=True)
 
@@ -117,7 +119,9 @@ def profil_photo():
         # Delete previous avatar file if inside avatars folder
         old_avatar = current_user.avatar
         if old_avatar:
-            old_path = os.path.join(current_app.root_path, '..', old_avatar)
+            # avatar is stored as 'uploads/...' but served from app/static/
+            old_rel = old_avatar if old_avatar.startswith('static/') else f'static/{old_avatar}'
+            old_path = os.path.join(current_app.root_path, old_rel)
             old_path = os.path.abspath(old_path)
             avatars_dir = upload_folder
             # Only delete if inside avatars folder
