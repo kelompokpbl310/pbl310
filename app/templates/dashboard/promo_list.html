@@ -30,7 +30,7 @@
       <tr class="hover:bg-maroon/5 transition-colors">
         <td class="px-4 py-3">
           {% if b.image %}
-          <img src="{{ url_for('static', filename=b.image) }}" alt="{{ b.alt_text }}" class="h-16 w-auto rounded-lg object-cover">
+          <img src="{{ url_for('static', filename=b.image.replace('static/', '')) }}" alt="{{ b.alt_text }}" class="h-16 w-auto rounded-lg object-cover">
           {% endif %}
         </td>
         <td class="px-4 py-3 font-medium text-maroon-dark">{{ b.headline }}</td>

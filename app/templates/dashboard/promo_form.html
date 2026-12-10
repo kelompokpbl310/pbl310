@@ -17,7 +17,7 @@
         {% if banner and banner.image %}
         <div>
           <p class="text-xs text-stone-500 mb-1">Gambar saat ini:</p>
-          <img src="{{ url_for('static', filename=banner.image) }}" alt="{{ banner.alt_text }}" class="h-24 w-auto rounded-lg object-cover border border-maroon/10">
+          <img src="{{ url_for('static', filename=banner.image.replace('static/', '')) }}" alt="{{ banner.alt_text }}" class="h-24 w-auto rounded-lg object-cover border border-maroon/10">
         </div>
         {% endif %}
       </div>
